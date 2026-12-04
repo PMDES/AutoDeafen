@@ -1,0 +1,43 @@
+name: Bob the Builder
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - gd: "2.2081"
+            manifest: "mod.2.2081.json"
+            sdk: "v5.11.2"
+          - gd: "2.2091"
+            manifest: "mod.2.2091.json"
+            sdk: "v6.1.0"
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select manifest for this game version
+        shell: pwsh
+        run: Copy-Item "${{ matrix.manifest }}" mod.json -Force
+
+      - name: Build with matching Geode SDK
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: ${{ matrix.sdk }}
+          target: Win64
+          build-config: Release
+
+      - name: Upload .geode build
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoDeafen-Keybind-v1.2.1-GD-${{ matrix.gd }}
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
