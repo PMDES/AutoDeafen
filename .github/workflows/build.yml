@@ -16,7 +16,7 @@ jobs:
             manifest: "mod.2.2081.json"
             sdk: "v5.11.2"
           - gd: "2.2091"
-            manifest: "mod.2.2091.json"
+            manifest: "mod.json"
             sdk: "v6.1.0"
 
     steps:
