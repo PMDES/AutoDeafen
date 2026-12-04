@@ -1,0 +1,86 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091"
+  },
+  "id": "xanuran.autodeafen",
+  "name": "AutoDeafen Keybind",
+  "version": "1.2.1",
+  "developer": "Xanuran",
+  "description": "Allows you to deafen automatically without going through the awful process of creating some discord bot or whatever",
+  "resources": {
+    "sprites": [
+      "resources/autodeafen-button.png"
+    ]
+  },
+  "settings": {
+    "enable-percentage": {
+      "type": "bool",
+      "name": "Enable",
+      "description": "Enables the mod",
+      "default": true
+    },
+    "target-percent": {
+      "type": "float",
+      "name": "Percentage",
+      "description": "Percentage at which you deafen",
+      "default": 50.0,
+      "min": 0.0,
+      "max": 100.0,
+      "control": {
+        "arrows": true,
+        "arrow-step": 0.01,
+        "slider": true,
+        "slider-step": 0.01,
+        "input": true
+      }
+    },
+    "press-key": {
+      "type": "keybind",
+      "name": "Keybind",
+      "description": "Your deafen keybind",
+      "default": [],
+      "category": "gameplay"
+    },
+    "pause-toggle": {
+      "type": "bool",
+      "name": "Pause/Unpause",
+      "description": "Also toggle upon pause/unpause",
+      "default": false
+    },
+    "enable-startpos": {
+      "type": "bool",
+      "name": "StartPos",
+      "description": "Also toggle while playing from a start position",
+      "default": false
+    },
+    "enable-practice": {
+      "type": "bool",
+      "name": "Practice Mode",
+      "description": "Also toggle while playing in practice mode",
+      "default": false
+    },
+    "enable-auto-undeafen": {
+      "type": "bool",
+      "name": "Auto-Undeafen",
+      "description": "",
+      "default": false
+    },
+    "undeafen-percent": {
+      "type": "float",
+      "name": "Undeafen Percentage",
+      "description": "Percentage at which you undeafen",
+      "default": 75.0,
+      "min": 1.0,
+      "max": 100.0,
+      "control": {
+        "arrows": true,
+        "arrow-step": 0.01,
+        "slider": true,
+        "slider-step": 0.01,
+        "input": true
+      },
+      "enable-if": "enable-auto-undeafen"
+    }
+  }
+}
